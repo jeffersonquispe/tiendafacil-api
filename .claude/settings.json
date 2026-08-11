@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          { "type": "command", "command": "bash scripts/check-cupon-validations-present.sh" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "npm run lint -- --fix && npm test --silent" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "Invocá al subagente code-reviewer para auditar el diff completo de la feature de cupones de descuento antes de dar la tarea por terminada."
+          }
+        ]
+      }
+    ]
+  }
+}
