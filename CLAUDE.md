@@ -1,11 +1,16 @@
 # TiendaFácil API
 
+## Stack
+FastAPI + Pydantic + pytest + httpx + ruff.
+
 ## Comandos
-- `npm run dev` / `npm run lint` / `npm test`
+- `uvicorn src.main:app --reload` (dev)
+- `ruff check .` (lint)
+- `pytest` (tests)
 
 ## Estructura
 Cada recurso vive en `src/api/<recurso>/` con 4 archivos:
-`<recurso>.routes.ts`, `<recurso>.handler.ts`, `<recurso>.schema.ts`, `<recurso>.test.ts`
+`<recurso>_routes.py`, `<recurso>_handler.py`, `<recurso>_schema.py`, `<recurso>_test.py`
 
 ## Reglas de negocio
 - Un cupón vencido se rechaza siempre con 400, nunca se aplica silenciosamente.

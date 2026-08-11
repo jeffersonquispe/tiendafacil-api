@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-HANDLER="src/api/cupones/cupones.handler.ts"
+HANDLER="src/api/cupones/cupones_handler.py"
 
 if [ ! -f "$HANDLER" ]; then
   exit 0
@@ -13,12 +13,12 @@ fi
 
 missing=""
 
-if ! grep -q "esCuponVencido(" "$HANDLER"; then
-  missing="${missing}esCuponVencido "
+if ! grep -q "es_cupon_vencido(" "$HANDLER"; then
+  missing="${missing}es_cupon_vencido "
 fi
 
-if ! grep -q "totalResultanteValido(" "$HANDLER"; then
-  missing="${missing}totalResultanteValido "
+if ! grep -q "total_resultante_valido(" "$HANDLER"; then
+  missing="${missing}total_resultante_valido "
 fi
 
 if [ -n "$missing" ]; then

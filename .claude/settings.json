@@ -12,7 +12,7 @@
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": "npm run lint -- --fix && npm test --silent" }
+          { "type": "command", "command": "ruff check --fix . && pytest -q" }
         ]
       }
     ],
